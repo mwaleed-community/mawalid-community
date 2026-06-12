@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mawalid Community</title>
+    <style>
+        body { margin: 0; font-family: sans-serif; background-color: #262626; color: white; text-align: center; }
+        .hero { background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('logo.jpg'); background-size: cover; background-position: center; padding: 50px 20px; min-height: 100vh; }
+        .logo-main { width: 150px; border-radius: 50%; border: 3px solid #d4af37; margin-bottom: 20px; cursor: pointer; transition: transform 0.3s; }
+        .logo-main:hover { transform: scale(1.05); }
+        .content { max-width: 700px; margin: auto; padding: 20px; }
+        .goals { background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+        .btn-container { display: flex; justify-content: center; gap: 15px; margin-top: 20px; flex-wrap: wrap; }
+        .btn { padding: 15px 30px; border-radius: 50px; text-decoration: none; font-weight: bold; color: white; margin: 5px; }
+        .btn-blue { background: #0088cc; }
+        .btn-gold { background: #d4af37; color: black; }
+        .footer-social { margin-top: 40px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; flex-direction: column; align-items: center; }
+        .social-links { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+        .footer-social a { color: #d4af37; text-decoration: none; font-weight: bold; padding: 10px; display: flex; align-items: center; gap: 8px; }
+        .footer-social img { width: 24px; height: 24px; }
+        .lang-switcher { margin-bottom: 20px; }
+        .lang-switcher button { cursor: pointer; padding: 6px 12px; margin: 0 3px; border-radius: 20px; border: 1px solid #d4af37; background: transparent; color: white; font-size: 0.9em; }
+        .contact-header { width: 100%; max-width: 300px; border-bottom: 1px solid #d4af37; padding-bottom: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="lang-switcher">
+        <button onclick="setLang('en')">English</button>
+        <button onclick="setLang('am')">አማርኛ</button>
+        <button onclick="setLang('om')">Oromiffa</button>
+        <button onclick="setLang('ar')">العربية</button>
+    </div>
+
+    <img src="logo.jpg" class="logo-main" id="mainLogo" alt="Logo" onclick="toggleFullScreen()">
+    <h1 id="title">مجتمع المواليد الرسمي</h1>
+    
+    <div class="content">
+        <h2 id="goals-title">محاور العمل الأساسية</h2>
+        <div class="goals" id="goals-text">
+            <p id="g1"></p>
+            <p id="g2"></p>
+            <p id="g3"></p>
+            <p id="g4"></p>
+        </div>
+    </div>
+
+    <div class="btn-container">
+        <a href="https://t.me/MWA_LEED" class="btn btn-blue">Telegram</a>
+        <a href="https://whatsapp.com/channel/0029VbBPTif0wajmsHOiYx2J" class="btn btn-gold">WhatsApp</a>
+    </div>
+
+    <div class="footer-social">
+        <div class="contact-header"><h3 id="contact-text" style="color: #d4af37; margin: 0;">تواصل معنا</h3></div>
+        <div class="social-links">
+            <a href="tel:+251950225900">📞 +251950225900</a>
+            <a href="mailto:mwaleed.community@gmail.com">✉️ Gmail</a>
+            <a href="https://instagram.com/abo.soloo7">📸 Instagram</a>
+            <a href="https://snapchat.com/add/abo-solo7">👻 Snapchat</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleFullScreen() {
+        const elem = document.getElementById("mainLogo");
+        if (!document.fullscreenElement) elem.requestFullscreen();
+        else document.exitFullscreen();
+    }
+
+    const content = {
+        ar: { title: "مجتمع المواليد الرسمي", gTitle: "محاور العمل الأساسية", contact: "تواصل معنا", g1: "١/ التنمية البشرية: تدريب وتطوير وتمكين وتأهيل الكفاءات والمهارات القيادية والمهنية.", g2: "٢/ التنمية الاقتصادية: دعم المشاريع الصغيرة وبناء قوة إنتاجية مستدامة.", g3: "٣/ التعليم الشامل: ضمان فرص تعليم وتطوير معرفي للجميع.", g4: "٤/ الصحة: تقديم الدعم الصحي والنفسي وتعزيز الوعي الصحي للفئة.", dir: "rtl", align: "right" },
+        en: { title: "Mawalid Official Community", gTitle: "Core Working Areas", contact: "Contact Us", g1: "1/ Human Development: Training and leadership skills.", g2: "2/ Economic Development: Supporting small projects.", g3: "3/ Comprehensive Education: Learning for all.", g4: "4/ Health: Providing health and psychological support.", dir: "ltr", align: "left" },
+        am: { title: "የማዋሊድ ማህበር", gTitle: "ዋና ዋና የሥራ ዘርፎች", contact: "ያግኙን", g1: "፩/ የሰው ኃይል ልማት፡ የአመራር ሥልጠና።", g2: "፪/ የኢኮኖሚ ልማት፡ አነስተኛ ፕሮጀክቶችን መደገፍ።", g3: "፫/ ሁሉን አቀፍ ትምህርት፡ ለሁሉም የትምህርት ዕድል ማመቻቸት።", g4: "፬/ ጤና፡ የጤና እና የስነ-ልቦና ድጋፍ መስጠት።", dir: "ltr", align: "left" },
+        om: { title: "Hawaasa Mawalid", gTitle: "Qabxiiwwan Hojii", contact: "Nu qunnamaa", g1: "1/ Misooma Namummaa: Lejisa fi dandeettii gaggeessummaa.", g2: "2/ Misooma Dinagdee: Deggersa pirojektoota xixiqqoo.", g3: "3/ Barnoota Waligalaa: Carraa barnoota hundaf.", g4: "4/ Fayyaa: Deggersa fayyaa fi sammuu.", dir: "ltr", align: "left" }
+    };
+
+    function setLang(lang) {
+        document.getElementById('title').innerText = content[lang].title;
+        document.getElementById('goals-title').innerText = content[lang].gTitle;
+        document.getElementById('contact-text').innerText = content[lang].contact;
+        document.getElementById('g1').innerText = content[lang].g1;
+        document.getElementById('g2').innerText = content[lang].g2;
+        document.getElementById('g3').innerText = content[lang].g3;
+        document.getElementById('g4').innerText = content[lang].g4;
+        
+        document.body.dir = content[lang].dir;
+        const pTags = ['g1', 'g2', 'g3', 'g4'];
+        pTags.forEach(id => {
+            document.getElementById(id).style.textAlign = content[lang].align;
+            document.getElementById(id).style.direction = content[lang].dir;
+        });
+    }
+
+    const lang = navigator.language.split('-')[0];
+    if (content[lang]) setLang(lang);
+    else setLang('ar');
+</script>
+
+</body>
+</html>
